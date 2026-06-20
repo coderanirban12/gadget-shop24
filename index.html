@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিমিয়াম গ্যাজেট শপ</title>
+    <style>
+        /* প্রিমিয়াম সিএসএস ডিজাইন */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* নেভিগেশন বার */
+        header { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 22px; font-weight: bold; color: #38bdf8; text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; gap: 15px; }
+        .menu-item { background: none; border: none; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+        .menu-item:hover, .menu-item.active { color: #fff; background-color: #38bdf8; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); }
+        
+        /* পেজ কন্ট্রোল */
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 90px auto 40px; padding: 0 20px; }
+        .page { display: none; animation: fadeIn 0.5s ease; }
+        .active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* হোম পেজ */
+        .hero { text-align: center; padding: 60px 20px; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 30px; }
+        .hero h1 { font-size: 38px; color: #fff; margin-bottom: 15px; }
+        .hero h1 span { color: #38bdf8; }
+        .hero p { color: #94a3b8; font-size: 16px; margin-bottom: 25px; line-height: 1.6; }
+        .cta-btn { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #fff; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3); transition: 0.3s; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5); }
+        
+        /* প্রোডাক্ট কার্ড */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .product-card { background: #1e293b; border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); text-align: center; transition: 0.3s; position: relative; overflow: hidden; }
+        .product-card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .product-img { width: 100%; height: 180px; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 15px; }
+        .product-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+        .price { color: #38bdf8; font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+        .buy-btn { background: #334155; color: #fff; border: 1px solid rgba(255,255,255,0.1); width: 100%; padding: 10px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .product-card:hover .buy-btn { background: #38bdf8; border-color: #38bdf8; color: #000; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3); }
+        
+        /* অর্ডার ফর্ম */
+        .form-container { max-width: 500px; margin: 0 auto; background: #1e293b; border-radius: 16px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .form-container h2 { font-size: 24px; color: #38bdf8; margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 15px; transition: 0.3s; }
+        .form-group input:focus, .form-group select:focus { border-color: #38bdf8; outline: none; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+        .submit-btn { width: 100%; background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); color: #000; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3); transition: 0.3s; }
+        .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">⚡ GADGET HUB</div>
+            <nav>
+                <button class="menu-item active" onclick="switchPage('home', this)">হোম</button>
+                <button class="menu-item" id="nav-products" onclick="switchPage('products', this)">প্রোডাক্টস</button>
+                <button class="menu-item" id="nav-checkout" onclick="switchPage('checkout', this)">অর্ডার ফর্ম</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ১. হোম পেজ -->
+        <div id="home" class="page active-page">
+            <div class="hero">
+                <h1>ভবিষ্যতের গ্যাজেট এখন <span>আপনার হাতের মুঠোয়</span></h1>
+                <p>সবচেয়ে আধুনিক ও প্রিমিয়াম কোয়ালিটির গ্যাজেট আইটেম কিনুন আমাদের থেকে। আমরা দিচ্ছি ১০০% অরিজিনাল প্রোডাক্টের নিশ্চয়তা ও দ্রুততম ক্যাশ অন ডেলিভারি।</p>
+                <button class="cta-btn" onclick="document.getElementById('nav-products').click()">আমাদের প্রোডাক্টগুলো দেখুন</button>
+            </div>
+        </div>
+
+        <!-- ২. প্রোডাক্টস পেজ -->
+        <div id="products" class="page">
+            <h2 style="text-align: center; margin-bottom: 20px;">আমাদের হট কেক প্রোডাক্টস</h2>
+            <div class="grid">
+                <div class="product-card">
+                    <div class="product-img">🎧</div>
+                    <h3>Wireless Headphone</h3>
+                    <div class="price">৳ ২,৪৯৯</div>
+                    <button class="buy-btn" onclick="orderProduct('Wireless Headphone')">এখনই কিনুন</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">⌚</div>
+                    <h3>Smart Watch Series 9</h3>
+                    <div class="price">৳ ৩,৫০০</div>
+                    <button class="buy-btn" onclick="orderProduct('Smart Watch Series 9')">এখনই কিনুন</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🔊</div>
+                    <h3>Bluetooth Mini Speaker</h3>
+                    <div class="price">৳ ১,২০০</div>
+                    <button class="buy-btn" onclick="orderProduct('Bluetooth Mini Speaker')">এখনই কিনুন</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ৩. অর্ডার ফর্ম পেজ -->
+        <div id="checkout" class="page">
+            <div class="form-container">
+                <h2>অর্ডার সম্পন্ন করুন</h2>
+                <form id="orderForm" onsubmit="confirmOrder(event)">
+                    <div class="form-group">
+                        <label>আপনার নাম</label>
+                        <input type="text" id="custName" required placeholder="যেমন: সলমান khan">
+                    </div>
+                    <div class="form-group">
+                        <label>মোবাইল নাম্বার</label>
+                        <input type="tel" id="custPhone" required placeholder="যেমন: 019XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>নির্বাচিত প্রোডাক্ট</label>
+                        <select id="productSelect">
+                            <option value="Wireless Headphone">Wireless Headphone - ৳ ২,৪৯৯</option>
+                            <option value="Smart Watch Series 9">Smart Watch Series 9 - ৳ ৩,৫০০</option>
+                            <option value="Bluetooth Mini Speaker">Bluetooth Mini Speaker - ৳ ১,২০০</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ডেলিভারি ঠিকানা</label>
+                        <input type="text" id="custAddress" required placeholder="আপনার পূর্ণাঙ্গ ঠিকানা লিখুন">
+                    </div>
+                    <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- জাভাস্ক্রিপ্ট ফাইল সঠিকভাবে লিঙ্ক করা হলো -->
+    <script src="java.js"></script>
+</body>
+</html>
